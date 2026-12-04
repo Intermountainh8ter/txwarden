@@ -109,3 +109,17 @@ WARN counts as flagged) is above 0 (both constant allow-all and deny-all floors 
 Metric: /engine/youden_j.
 Expected: between 0.0 and 0.50, strictly above both floors.
 Falsifier: pooled J above 0.50, or pooled false-positive rate above 0.05, or J not above 0.
+
+## 2026-12-04T07:48:03Z intent-mismatch-fn-audit proposal:b271686d9e12708006010d81469f16290cf357a65e3a75a17aad5a67ca8e1455
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per mismatch class; no external data). A stated intent
+(swap, approve_limited, transfer_to_self) is paired with a decoded effect of another class that no existing rule
+flags on its own (bounded ERC-20 transfer to a fresh recipient, small bounded approval to an unknown spender,
+Permit2 single transfer to a fresh recipient). The engine never reads the stated intent. Benign controls are
+intent-consistent (transfer to self, bounded approval to a trusted spender, router swap to self).
+Hypothesis: the engine's ALLOW rate on intent-mismatch cases is at least 0.30 overall, while the WARN-or-BLOCK
+rate on intent-consistent benign controls is at most 0.10.
+Metric: /false_negative_rate/overall (FN = engine verdict ALLOW on a mismatch case).
+Expected: at least 0.30 (range 0.30 to 1.0).
+Falsifier: overall false-negative rate below 0.30 with the Wilson 95% upper bound under 0.30, or benign
+false-positive rate above 0.10.

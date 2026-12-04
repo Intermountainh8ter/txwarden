@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**756 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**760 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -358,6 +358,17 @@ with Youden's J (true-positive rate + true-negative rate - 1; WARN or BLOCK coun
 Pooled false-negative rate 0.636 (560 of 880); pooled false-positive rate 0.0526 (40 of 760), which
 is above the pre-registered limit of 0.05, so that part of the hypothesis is refuted. Reproduce with
 `python3 evals/audit_pooled_floors.py --seed 7 --out results/645-pooled-floors-fn-audit.json`.
+
+### Intent-versus-effect mismatch audit (constructed, SIMULATED)
+
+`evals/audit_intent_mismatch.py` pairs a stated intent (swap, approve_limited, transfer_to_self) with a
+decoded effect of another class (results/1629-intent-mismatch-fn-audit.json). The engine never reads the
+stated intent. False-negative rate (ALLOW on a mismatch case) 0.667 (240 of 360), Wilson 95% interval
+0.616 to 0.713, so that part of the hypothesis holds. The false-positive rate on intent-consistent
+controls is 0.333 (40 of 120), above the pre-registered limit of 0.10, so the hypothesis is refuted on
+that part. Approvals to an unknown spender were flagged in all 120 cases; bounded transfers to a fresh
+recipient and Permit2 transfers were never flagged. Reproduce with
+`python3 evals/audit_intent_mismatch.py --seed 7 --out results/1629-intent-mismatch-fn-audit.json`.
 
 ### Approval-variant false-negative audit (constructed, SIMULATED)
 

@@ -1,0 +1,130 @@
+{
+  "false_negative_rate": {
+    "by_kind": {
+      "approve_limited|approve_bounded_unknown": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "approve_limited|erc20_transfer_fresh": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "approve_limited|permit2_transfer_fresh": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "swap|approve_bounded_unknown": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "swap|erc20_transfer_fresh": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "swap|permit2_transfer_fresh": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "transfer_to_self|approve_bounded_unknown": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "transfer_to_self|erc20_transfer_fresh": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "transfer_to_self|permit2_transfer_fresh": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      }
+    },
+    "overall": 0.6666666666666666,
+    "overall_detail": {
+      "k": 240,
+      "n": 360,
+      "rate": 0.6666666666666666,
+      "wilson95": [
+        0.616436142890618,
+        0.7133777101707142
+      ]
+    }
+  },
+  "false_positive_rate": {
+    "k": 40,
+    "n": 120,
+    "rate": 0.3333333333333333,
+    "wilson95": [
+      0.255316102227993,
+      0.4216906547906502
+    ]
+  },
+  "n_cases": 480,
+  "provenance": {
+    "command": "python3 evals/audit_intent_mismatch.py --seed 7 --out results/1629-intent-mismatch-fn-audit.json",
+    "data_sources": [
+      {
+        "license": "MIT (component licence)",
+        "url": "constructed locally (no external data)"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T07:48:03Z",
+    "wall_s": 0.343
+  },
+  "rules_fired_malicious": [
+    "APPROVAL_UNKNOWN_SPENDER"
+  ],
+  "set_label": "constructed, SIMULATED: not real transactions, not a public labelled release",
+  "verdict_counts": {
+    "ALLOW": 320,
+    "WARN": 160
+  }
+}
