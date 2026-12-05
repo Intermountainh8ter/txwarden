@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**824 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**828 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -667,3 +667,12 @@ not a public labelled release. In static mode the false-negative rate is 1.0 (12
 the controls is 0.0 (0 of 120).
 Results: `results/1951-streaming-payments-fn-audit.json`.
 Reproduce with `python3 evals/audit_streaming_payments.py --seed 7 --out results/1951-streaming-payments-fn-audit.json`.
+
+### Module-install and session-key false-negative audit (constructed, SIMULATED)
+
+`evals/audit_module_session.py` (seed 7) builds smart-account calls (`installModule`, a Kernel-style validator enable and
+a session-key registration) naming an unknown module or key, with matched trusted-party controls; not real transactions
+and not a public labelled release. In static mode the false-negative rate is 1.0 (120 of 120) and the false-positive rate
+on the controls is 0.0 (0 of 120).
+Results: `results/1954-module-session-fn-audit.json`.
+Reproduce with `python3 evals/audit_module_session.py --seed 7 --out results/1954-module-session-fn-audit.json`.

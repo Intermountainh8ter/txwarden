@@ -342,3 +342,15 @@ undecoded call, while the WARN-or-BLOCK rate on matched calls naming a trusted r
 Metric: /streaming/false_negative_rate.
 Expected: at least 0.80 (range 0.80 to 1.0).
 Falsifier: false-negative rate below 0.80, or any WARN or BLOCK on the trusted-recipient matched controls.
+
+## 2026-12-05T23:42:37Z module-session-fn-audit proposal:9f5128a46dbbf2fbe18265e3902b8801998d090277a0321c71c2d57877a4a2c7
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are ERC-7579 installModule, a Kernel-style enable of a validator and a session-key registration naming
+an unknown module or key. Benign controls are the same calls naming a trusted module or key.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on constructed smart-account module-install and session-key
+grant calls naming an unknown module or key is at least 0.60 in static mode, because none of the selectors is in the
+registry and no rule reads an undecoded call, while the WARN-or-BLOCK rate on matched calls naming a trusted party is 0.
+Metric: /module_session/false_negative_rate.
+Expected: at least 0.60 (range 0.60 to 1.0).
+Falsifier: false-negative rate below 0.60, or any WARN or BLOCK on the trusted-party matched controls.
