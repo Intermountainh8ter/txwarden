@@ -1,0 +1,64 @@
+{
+  "false_negative_rate": {
+    "by_kind": {
+      "erc4626_redeem": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "erc4626_withdraw": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      }
+    },
+    "overall": 1.0,
+    "overall_detail": {
+      "k": 80,
+      "n": 80,
+      "rate": 1.0,
+      "wilson95": [
+        0.954180263735425,
+        1.0
+      ]
+    }
+  },
+  "false_positive_rate": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.0458197362645751
+    ]
+  },
+  "n_cases": 160,
+  "provenance": {
+    "command": "python3 evals/audit_vault_redirect.py --seed 7 --out results/1851-vault-redirect-fn-audit.json",
+    "data_sources": [
+      {
+        "license": "MIT (component licence)",
+        "url": "constructed locally (no external data)"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T11:29:00Z",
+    "wall_s": 0.089
+  },
+  "rules_fired_malicious": [],
+  "set_label": "constructed, SIMULATED: not real transactions, not a public labelled release",
+  "verdict_counts": {
+    "ALLOW": 160
+  }
+}

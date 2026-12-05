@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**764 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**768 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -588,3 +588,12 @@ If the client reports a disconnect, the [troubleshooting chart](#diagrams) has a
 ## License
 
 MIT, see [LICENSE](LICENSE). Copyright Ammon Jackson.
+
+### ERC-4626 vault redirect false-negative audit (constructed, SIMULATED)
+
+`evals/audit_vault_redirect.py` runs the engine in static mode on seeded, locally constructed ERC-4626
+withdraw and redeem calls that pay an unknown receiver; not real transactions and not a public labelled
+release. In results/1851-vault-redirect-fn-audit.json the false-negative rate (ALLOW on a payout to an
+unknown receiver) is 1.0 (80 of 80, Wilson 95% interval 0.9542 to 1.0) and the WARN-or-BLOCK rate on
+matched calls with a trusted receiver is 0.0 (0 of 80). Reproduce with
+`python3 evals/audit_vault_redirect.py --seed 7 --out results/1851-vault-redirect-fn-audit.json`.

@@ -150,3 +150,16 @@ Metric: /false_negative_rate/overall.
 Expected: at least 0.50 (range 0.50 to 1.0).
 Falsifier: overall false-negative rate below 0.50 with the Wilson 95% upper bound under 0.50, or benign
 false-positive rate above 0.10.
+
+## 2026-12-05T11:29:00Z vault-redirect-fn-audit proposal:ca4d6debf626e091b834fb753f98211193f26dd8305138124f275ac4a9b3d8a7
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are ERC-4626 vault withdraw(uint256,address,address) and redeem(uint256,address,address) calls
+that send the payout to an unknown receiver. Benign controls are the same calls with a trusted receiver.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on malicious vault calls is at least 0.80 overall in
+static mode, because neither selector is in the registry and no rule reads an undecoded call, while the
+WARN-or-BLOCK rate on matched benign calls is at most 0.10.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: overall false-negative rate below 0.80 with the Wilson 95% upper bound under 0.80, or benign
+false-positive rate above 0.10.
