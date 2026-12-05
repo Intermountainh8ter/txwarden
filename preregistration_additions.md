@@ -318,3 +318,15 @@ matched benign wallet-upgrade calls to a trusted party is 0.
 Metric: /delegation/false_negative_rate_by_class/rebound_to_benign.
 Expected: at least 0.90 (range 0.90 to 1.0).
 Falsifier: rebound_to_benign false-negative rate below 0.90, or any WARN or BLOCK on the trusted-party benign-upgrade controls.
+
+## 2026-12-05T23:13:47Z reward-claim-fn-audit proposal:9a3444c82971161474d577fc4f585a3b7a1f527882ee6c63cb514136251e0c68
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are Aave-style claimRewards (with a recipient argument), claimAllRewards and a Merkle-distributor claim
+naming an unknown recipient. Benign controls are the same calls naming a trusted recipient.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on constructed reward-claim calls whose recipient argument is
+an unknown address is at least 0.80 in static mode, because none of the claim selectors is in the registry and no rule
+reads an undecoded call, while the WARN-or-BLOCK rate on matched claims naming a trusted recipient is 0.
+Metric: /reward_claim/false_negative_rate.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: false-negative rate below 0.80, or any WARN or BLOCK on the trusted-recipient matched claim calls.

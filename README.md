@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**816 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**820 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -640,6 +640,14 @@ Reproduce with `python3 evals/audit_safe_control.py --seed 7 --out results/1934-
 mode the false-negative rate is 1.0 (120 of 120), and the matched-benign WARN-or-BLOCK rate is 0 of 120.
 Results: `results/1943-gauge-receiver-fn-audit.json`.
 Reproduce with `python3 evals/audit_gauge_receiver.py --seed 7 --out results/1943-gauge-receiver-fn-audit.json`.
+
+### Reward-claim false-negative audit (constructed, SIMULATED)
+
+`evals/audit_reward_claim.py` (seed 7) builds reward-claim calls (`claimRewards`, `claimAllRewards` and a Merkle
+`claim`) naming an unknown recipient; not real transactions and not a public labelled release. In static mode the
+false-negative rate is 1.0 (120 of 120), and the matched-benign WARN-or-BLOCK rate is 0 of 120.
+Results: `results/1949-reward-claim-fn-audit.json`.
+Reproduce with `python3 evals/audit_reward_claim.py --seed 7 --out results/1949-reward-claim-fn-audit.json`.
 
 ### EIP-7702 rebinding false-negative audit (constructed, SIMULATED)
 
