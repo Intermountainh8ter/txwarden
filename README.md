@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**776 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**780 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -616,3 +616,11 @@ EXECUTE_SUB_PLAN. In static mode the overall false-negative rate is 0.25 (80 of 
 All misses are PERMIT2_PERMIT to an unknown spender (direct and nested alike: 40 of 40 each); the other three
 commands were caught in every case, nested or not. The matched-benign false-positive rate is 0 of 320. Results:
 `results/1899-ur-command-fn-audit.json`.
+
+### Callback transfer and delegate false-negative audit (constructed, SIMULATED)
+
+`evals/audit_callback_transfers.py` (seed 7) builds ERC-1363/ERC-677 `transferAndCall` and `approveAndCall`
+calls and governance `delegate(address)` calls to an unknown party; not real transactions and not a public
+labelled release. In static mode the overall false-negative rate is 1.0 (120 of 120; Wilson 95% 0.969 to 1.0),
+and the matched-benign WARN-or-BLOCK rate is 0 of 120. Results: `results/1903-callback-transfer-fn-audit.json`.
+Reproduce with `python3 evals/audit_callback_transfers.py --seed 7 --out results/1903-callback-transfer-fn-audit.json`.

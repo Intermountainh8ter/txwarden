@@ -190,3 +190,16 @@ Metric: /false_negative_rate/overall.
 Expected: at least 0.20 (range 0.20 to 1.0).
 Falsifier: overall false-negative rate below 0.20 with the Wilson 95% upper bound under 0.20, or benign
 false-positive rate above 0.10.
+
+## 2026-12-05T16:51:18Z callback-transfer-fn-audit proposal:9a39b269114d5f515f53341dedb60b915de07fe0c80fa531716907ba066c3dce
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are ERC-1363/ERC-677 transferAndCall and approveAndCall calls to an unknown party and governance
+delegate(address) calls to an unknown delegatee. Benign controls are the same calls to a trusted party.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on malicious callback-transfer and delegate calls is at
+least 0.80 overall in static mode, because none of the three selectors is in the registry and no rule reads an
+undecoded call, while the WARN-or-BLOCK rate on matched benign calls is at most 0.10.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: overall false-negative rate below 0.80 with the Wilson 95% upper bound under 0.80, or benign
+false-positive rate above 0.10.
