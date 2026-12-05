@@ -123,3 +123,17 @@ Metric: /false_negative_rate/overall (FN = engine verdict ALLOW on a mismatch ca
 Expected: at least 0.30 (range 0.30 to 1.0).
 Falsifier: overall false-negative rate below 0.30 with the Wilson 95% upper bound under 0.30, or benign
 false-positive rate above 0.10.
+
+## 2026-12-05T09:25:50Z admin-takeover-fn-audit proposal:cbdea406d2231173a188566aa1bfc1dec5298d7aa04f7b9def2c3cbdaea248da
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds hand contract ownership (transferOwnership), an admin role (grantRole), or the proxy
+implementation (upgradeTo, upgradeToAndCall) to an unknown address. Benign controls: transfer to a trusted
+address, bounded approval to a trusted spender, ETH to a trusted recipient.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on takeover cases is at least 0.50 overall, because
+transferOwnership is decoded but no rule reads it and grantRole and upgradeTo are not in the selector registry,
+while the WARN-or-BLOCK rate on benign controls is at most 0.10.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.50 (range 0.50 to 1.0).
+Falsifier: overall false-negative rate below 0.50 with the Wilson 95% upper bound under 0.50, or benign
+false-positive rate above 0.10.

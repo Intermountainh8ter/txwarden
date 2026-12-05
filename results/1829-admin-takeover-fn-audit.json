@@ -1,0 +1,82 @@
+{
+  "false_negative_rate": {
+    "by_kind": {
+      "grantRole": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "transferOwnership": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "upgradeTo": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "upgradeToAndCall": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      }
+    },
+    "overall": 1.0,
+    "overall_detail": {
+      "k": 160,
+      "n": 160,
+      "rate": 1.0,
+      "wilson95": [
+        0.9765529633499672,
+        1.0
+      ]
+    }
+  },
+  "false_positive_rate": {
+    "k": 0,
+    "n": 120,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.031020271055929513
+    ]
+  },
+  "n_cases": 280,
+  "provenance": {
+    "command": "python3 evals/audit_admin_takeover.py --seed 7 --out results/1829-admin-takeover-fn-audit.json",
+    "data_sources": [
+      {
+        "license": "MIT (component licence)",
+        "url": "constructed locally (no external data)"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T09:26:01Z",
+    "wall_s": 0.201
+  },
+  "rules_fired_malicious": [],
+  "set_label": "constructed, SIMULATED: not real transactions, not a public labelled release",
+  "verdict_counts": {
+    "ALLOW": 280
+  }
+}

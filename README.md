@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**760 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**764 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -330,6 +330,15 @@ code) the result is unchanged from the first release:
 <!-- BEGIN legacy-eval -->
 `evals/cases_v1.jsonl` (122 cases, 16 categories): accuracy **0.984**, BLOCK precision 1.000, BLOCK recall 0.958, unsafe ALLOW 0.
 <!-- END legacy-eval -->
+
+### Admin-control takeover false-negative audit (constructed, SIMULATED)
+
+`evals/audit_admin_takeover.py` runs the engine on seeded, locally constructed calls that hand
+ownership, an admin role or the proxy implementation to an unknown address; not real transactions and
+not a public labelled release. In results/1829-admin-takeover-fn-audit.json the false-negative rate
+(ALLOW on a takeover call) is 1.0 (160 of 160, Wilson 95% interval 0.9766 to 1.0) and the
+WARN-or-BLOCK rate on benign controls is 0.0 (0 of 120). Reproduce with
+`python3 evals/audit_admin_takeover.py --seed 7 --out results/1829-admin-takeover-fn-audit.json`.
 
 ### EIP-7702 and Permit2 false-negative audit (constructed, SIMULATED)
 
