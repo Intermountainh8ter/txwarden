@@ -230,3 +230,17 @@ Metric: /false_negative_rate/overall.
 Expected: at least 0.80 (range 0.80 to 1.0).
 Falsifier: overall false-negative rate below 0.80 with the Wilson upper bound under 0.80, or benign
 false-positive rate above 0.10.
+
+## 2026-12-05T20:36:57Z bridge-delegate-fn-audit proposal:022db27ca6f3ef9e157782d59d4a1daeee944afb29fbfd08fcce06b400a10505
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are Optimism depositERC20To and depositETHTo to an unknown recipient and ERC20Votes delegate to an
+unknown party. Benign controls are the same calls to a trusted party.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on malicious bridge-deposit-to-unknown-recipient and
+ERC20Votes delegate calls is at least 0.80 overall in static mode, because none of the selectors is in the registry
+and no rule reads an undecoded call, while the WARN-or-BLOCK rate on matched benign calls to a trusted party is at
+most 0.10.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: overall false-negative rate below 0.80 with the Wilson upper bound under 0.80, or benign
+false-positive rate above 0.10.
