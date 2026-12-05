@@ -292,3 +292,16 @@ matched calls naming a trusted party is 0.
 Metric: /safe_control/false_negative_rate.
 Expected: at least 0.80 (range 0.80 to 1.0).
 Falsifier: false-negative rate below 0.80, or any WARN or BLOCK on the trusted-party matched calls.
+
+## 2026-12-05T22:35:19Z gauge-receiver-fn-audit proposal:0499158476c01467740fc18297f21755c5dc5b2b0616edfeec2bdd19436838f0
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are Curve-style gauge set_rewards_receiver, set_reward_distributor and add_reward calls naming an
+unknown address. Benign controls are the same calls naming a trusted party.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on constructed gauge set_rewards_receiver,
+set_reward_distributor and add_reward calls naming an unknown address is at least 0.80 in static mode, because none of
+the selectors is in the registry and no rule reads an undecoded call, while the WARN-or-BLOCK rate on matched calls
+naming a trusted party is 0.
+Metric: /gauge_receiver/false_negative_rate.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: false-negative rate below 0.80, or any WARN or BLOCK on the trusted-party matched calls.

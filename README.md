@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**808 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**812 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -632,3 +632,11 @@ Reproduce with `python3 evals/audit_callback_transfers.py --seed 7 --out results
 labelled release. In static mode the false-negative rate is 1.0 (160 of 160; Wilson 95% 0.977 to 1.0), and the
 matched-benign WARN-or-BLOCK rate is 0 of 160. Results: `results/1934-safe-control-fn-audit.json`.
 Reproduce with `python3 evals/audit_safe_control.py --seed 7 --out results/1934-safe-control-fn-audit.json`.
+
+### Gauge reward-routing false-negative audit (constructed, SIMULATED)
+
+`evals/audit_gauge_receiver.py` (seed 7) builds Curve-style gauge `set_rewards_receiver`, `set_reward_distributor` and
+`add_reward` calls naming an unknown address; not real transactions and not a public labelled release. In static
+mode the false-negative rate is 1.0 (120 of 120), and the matched-benign WARN-or-BLOCK rate is 0 of 120.
+Results: `results/1943-gauge-receiver-fn-audit.json`.
+Reproduce with `python3 evals/audit_gauge_receiver.py --seed 7 --out results/1943-gauge-receiver-fn-audit.json`.

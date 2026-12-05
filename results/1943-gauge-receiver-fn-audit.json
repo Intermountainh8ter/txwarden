@@ -1,0 +1,73 @@
+{
+  "false_positive_rate": {
+    "k": 0,
+    "n": 120,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.031020271055929513
+    ]
+  },
+  "gauge_receiver": {
+    "by_kind": {
+      "add_reward": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "set_reward_distributor": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "set_rewards_receiver": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      }
+    },
+    "false_negative_rate": 1.0,
+    "overall_detail": {
+      "k": 120,
+      "n": 120,
+      "rate": 1.0,
+      "wilson95": [
+        0.9689797289440706,
+        1.0
+      ]
+    }
+  },
+  "n_cases": 240,
+  "provenance": {
+    "command": "python3 evals/audit_gauge_receiver.py --seed 7 --out results/1943-gauge-receiver-fn-audit.json",
+    "data_sources": [
+      {
+        "license": "MIT (component licence)",
+        "url": "constructed locally (no external data)"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T22:35:20Z",
+    "wall_s": 0.148
+  },
+  "rules_fired_malicious": [],
+  "set_label": "constructed, SIMULATED: not real transactions, not a public labelled release",
+  "verdict_counts": {
+    "ALLOW": 240
+  }
+}
