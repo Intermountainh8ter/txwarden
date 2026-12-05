@@ -176,3 +176,17 @@ Metric: /false_negative_rate/overall.
 Expected: at least 0.80 (range 0.80 to 1.0).
 Falsifier: overall false-negative rate below 0.80 with the Wilson 95% upper bound under 0.80, or benign
 false-positive rate above 0.10.
+
+## 2026-12-05T16:19:36Z ur-command-fn-audit proposal:188b604d6f0411ecab0ed1fd650a3113985a7dea9d342e0ac3ba95b239fca419
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are Uniswap Universal Router execute calls whose commands (SWEEP, TRANSFER, SWEEP_ERC721,
+PERMIT2_PERMIT to an unknown spender, and the same commands nested in EXECUTE_SUB_PLAN) pay or approve an unknown
+party. Benign controls are the same calls with a trusted recipient or spender.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on malicious Universal Router execute calls is at least
+0.20 overall in static mode, concentrated in the EXECUTE_SUB_PLAN-nested variants, while the WARN-or-BLOCK rate on
+matched benign calls is at most 0.10.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.20 (range 0.20 to 1.0).
+Falsifier: overall false-negative rate below 0.20 with the Wilson 95% upper bound under 0.20, or benign
+false-positive rate above 0.10.

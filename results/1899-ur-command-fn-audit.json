@@ -1,0 +1,121 @@
+{
+  "false_negative_rate": {
+    "by_kind": {
+      "permit2_permit": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "sub_plan_permit2_permit": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      "sub_plan_sweep": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "sub_plan_sweep_erc721": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "sub_plan_transfer": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "sweep": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "sweep_erc721": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.08762453925039232
+        ]
+      },
+      "transfer": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.08762453925039232
+        ]
+      }
+    },
+    "overall": 0.25,
+    "overall_detail": {
+      "k": 80,
+      "n": 320,
+      "rate": 0.25,
+      "wilson95": [
+        0.20571069404654013,
+        0.3002206007593156
+      ]
+    }
+  },
+  "false_positive_rate": {
+    "k": 0,
+    "n": 320,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.011862589611711404
+    ]
+  },
+  "n_cases": 640,
+  "provenance": {
+    "command": "python3 evals/audit_ur_commands.py --seed 7 --out results/1899-ur-command-fn-audit.json",
+    "data_sources": [
+      {
+        "license": "MIT (component licence)",
+        "url": "constructed locally (no external data)"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T16:19:51Z",
+    "wall_s": 0.479
+  },
+  "rules_fired_malicious": [
+    "SWAP_RECIPIENT_MISMATCH"
+  ],
+  "set_label": "constructed, SIMULATED: not real transactions, not a public labelled release",
+  "verdict_counts": {
+    "ALLOW": 400,
+    "WARN": 240
+  }
+}

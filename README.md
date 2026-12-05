@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**772 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**776 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -607,3 +607,12 @@ results/1894-undecodable-wrapper-fn-audit.json the false-negative rate (ALLOW on
 1.0 (80 of 80, Wilson 95% interval 0.9542 to 1.0) and the WARN-or-BLOCK rate on matched wrapper calls to a
 trusted spender is 0.0 (0 of 80). Reproduce with
 `python3 evals/audit_undecodable_wrappers.py --seed 7 --out results/1894-undecodable-wrapper-fn-audit.json`.
+
+### Universal Router command false-negative audit (constructed, SIMULATED)
+
+`evals/audit_ur_commands.py` (seed 7) builds Universal Router `execute` calls whose SWEEP, TRANSFER,
+SWEEP_ERC721 and PERMIT2_PERMIT commands pay or approve an unknown party, directly and nested in
+EXECUTE_SUB_PLAN. In static mode the overall false-negative rate is 0.25 (80 of 320; Wilson 95% 0.206 to 0.300).
+All misses are PERMIT2_PERMIT to an unknown spender (direct and nested alike: 40 of 40 each); the other three
+commands were caught in every case, nested or not. The matched-benign false-positive rate is 0 of 320. Results:
+`results/1899-ur-command-fn-audit.json`.
