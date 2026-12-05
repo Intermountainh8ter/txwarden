@@ -244,3 +244,15 @@ Metric: /false_negative_rate/overall.
 Expected: at least 0.80 (range 0.80 to 1.0).
 Falsifier: overall false-negative rate below 0.80 with the Wilson upper bound under 0.80, or benign
 false-positive rate above 0.10.
+
+## 2026-12-05T20:58:59Z staking-redirect-fn-audit proposal:6ea748f58087c0a919f9f03e41557e9f96436c74e71cfa9146f8c9683eb448e1
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are EigenLayer queueWithdrawals with a third-party withdrawer, EigenLayer delegateTo an unknown
+operator, and Lido requestWithdrawals with an unknown owner. Benign controls are the same calls to a trusted party.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on malicious staking-redirect and operator-delegation calls
+is at least 0.90 overall in static mode, because none of the selectors is in the registry and no rule reads an
+undecoded call, while the WARN-or-BLOCK rate on matched benign calls to a trusted party is 0.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.90 (range 0.90 to 1.0).
+Falsifier: overall false-negative rate below 0.90, or any WARN or BLOCK on the trusted-party matched calls.
