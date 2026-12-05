@@ -280,3 +280,15 @@ reads an undecoded call, while the WARN-or-BLOCK rate on matched calls to a trus
 Metric: /false_negative_rate/overall.
 Expected: at least 0.90 (range 0.90 to 1.0).
 Falsifier: overall false-negative rate below 0.90, or any WARN or BLOCK on the trusted-delegate matched calls.
+
+## 2026-12-05T21:45:49Z safe-control-fn-audit proposal:bccae964ee217734d2482d473860823a5e550e5391128ac1aa34ba0e2a9a6044
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are Safe enableModule, addOwnerWithThreshold, changeThreshold and setGuard calls naming an unknown
+address. Benign controls are the same calls naming a trusted party.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on constructed Safe control-change calls naming an unknown
+address is at least 0.80 in static mode, because no Safe selector is in the registry, while the WARN-or-BLOCK rate on
+matched calls naming a trusted party is 0.
+Metric: /safe_control/false_negative_rate.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: false-negative rate below 0.80, or any WARN or BLOCK on the trusted-party matched calls.

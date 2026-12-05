@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**804 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**808 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -624,3 +624,11 @@ calls and governance `delegate(address)` calls to an unknown party; not real tra
 labelled release. In static mode the overall false-negative rate is 1.0 (120 of 120; Wilson 95% 0.969 to 1.0),
 and the matched-benign WARN-or-BLOCK rate is 0 of 120. Results: `results/1903-callback-transfer-fn-audit.json`.
 Reproduce with `python3 evals/audit_callback_transfers.py --seed 7 --out results/1903-callback-transfer-fn-audit.json`.
+
+### Safe control-change false-negative audit (constructed, SIMULATED)
+
+`evals/audit_safe_control.py` (seed 7) builds Safe `enableModule`, `addOwnerWithThreshold`, `changeThreshold` and
+`setGuard` calls naming an unknown address (`changeThreshold` names none); not real transactions and not a public
+labelled release. In static mode the false-negative rate is 1.0 (160 of 160; Wilson 95% 0.977 to 1.0), and the
+matched-benign WARN-or-BLOCK rate is 0 of 160. Results: `results/1934-safe-control-fn-audit.json`.
+Reproduce with `python3 evals/audit_safe_control.py --seed 7 --out results/1934-safe-control-fn-audit.json`.
