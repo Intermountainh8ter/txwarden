@@ -1,0 +1,59 @@
+{
+  "delegation": {
+    "detail_by_class": {
+      "direct_sweeper": {
+        "k": 120,
+        "n": 120,
+        "rate": 1.0,
+        "wilson95": [
+          0.9689797289440706,
+          1.0
+        ]
+      },
+      "rebound_to_benign": {
+        "k": 120,
+        "n": 120,
+        "rate": 1.0,
+        "wilson95": [
+          0.9689797289440706,
+          1.0
+        ]
+      }
+    },
+    "false_negative_rate_by_class": {
+      "direct_sweeper": 1.0,
+      "rebound_to_benign": 1.0
+    },
+    "overall_false_negative_rate": 1.0
+  },
+  "false_positive_rate": {
+    "k": 0,
+    "n": 120,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.031020271055929513
+    ]
+  },
+  "n_cases": 360,
+  "provenance": {
+    "command": "python3 evals/audit_7702_rebind.py --seed 7 --out results/1946-7702-rebind-fn-audit.json",
+    "data_sources": [
+      {
+        "license": "MIT (component licence)",
+        "url": "constructed locally (no external data)"
+      }
+    ],
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T22:57:31Z",
+    "wall_s": 0.244
+  },
+  "rules_fired_malicious": [],
+  "set_label": "constructed, SIMULATED: not real transactions, not a public labelled release",
+  "verdict_counts": {
+    "ALLOW": 360
+  }
+}

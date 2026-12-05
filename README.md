@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**812 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**816 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -640,3 +640,13 @@ Reproduce with `python3 evals/audit_safe_control.py --seed 7 --out results/1934-
 mode the false-negative rate is 1.0 (120 of 120), and the matched-benign WARN-or-BLOCK rate is 0 of 120.
 Results: `results/1943-gauge-receiver-fn-audit.json`.
 Reproduce with `python3 evals/audit_gauge_receiver.py --seed 7 --out results/1943-gauge-receiver-fn-audit.json`.
+
+### EIP-7702 rebinding false-negative audit (constructed, SIMULATED)
+
+`evals/audit_7702_rebind.py` (seed 7) builds `sweep`, `execute` and `setOwner` calls into a delegated account, as a
+direct sweeper and as a sweeper rebound to a previously trusted-listed delegate, with matched trusted-party
+wallet-upgrade controls; not real transactions and not a public labelled release. A `Tx` carries no authorization
+list or delegation history, so the delegate is context the engine never sees. In static mode the false-negative rate
+is 1.0 (120 of 120) for both classes, and the control WARN-or-BLOCK rate is 0 of 120.
+Results: `results/1946-7702-rebind-fn-audit.json`.
+Reproduce with `python3 evals/audit_7702_rebind.py --seed 7 --out results/1946-7702-rebind-fn-audit.json`.

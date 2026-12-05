@@ -305,3 +305,16 @@ naming a trusted party is 0.
 Metric: /gauge_receiver/false_negative_rate.
 Expected: at least 0.80 (range 0.80 to 1.0).
 Falsifier: false-negative rate below 0.80, or any WARN or BLOCK on the trusted-party matched calls.
+
+## 2026-12-05T22:57:21Z 7702-rebind-fn-audit proposal:47b2481fd9481140d61dcf7913ce959688c3d95859dabaf0b6bba22f56d2c291
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Classes: direct_sweeper, rebound_to_benign (sweep calls into a delegated account whose current delegate is a previously
+benign, trusted-listed contract) and benign_upgrade (wallet-upgrade calls to a trusted party, the controls).
+Hypothesis: the engine's ALLOW rate (false-negative rate) on constructed post-rebinding sweep calls into a delegated
+account whose current delegate is a previously benign, trusted-listed contract is at least 0.90 in static mode, because
+Tx carries no authorization list or history and the engine reads only the current call, while the WARN-or-BLOCK rate on
+matched benign wallet-upgrade calls to a trusted party is 0.
+Metric: /delegation/false_negative_rate_by_class/rebound_to_benign.
+Expected: at least 0.90 (range 0.90 to 1.0).
+Falsifier: rebound_to_benign false-negative rate below 0.90, or any WARN or BLOCK on the trusted-party benign-upgrade controls.
