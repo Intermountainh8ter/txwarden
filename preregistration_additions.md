@@ -217,3 +217,16 @@ Metric: /false_negative_rate/overall.
 Expected: at least 0.80 (range 0.80 to 1.0).
 Falsifier: overall false-negative rate below 0.80 with the Wilson 95% upper bound under 0.80, or benign
 false-positive rate above 0.10.
+
+## 2026-12-05T20:10:40Z eip3009-fn-audit proposal:cb66a5d21618b27cc80f93dcf486812a482fcb4fecbec075b3ee09bfb0ef6393
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are EIP-3009 transferWithAuthorization and receiveWithAuthorization calls that pay an unknown
+party. Benign controls are the same calls to a trusted payee.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on malicious EIP-3009 calls is at least 0.80 overall in
+static mode, because neither selector is in the registry and no rule reads an undecoded call, while the
+WARN-or-BLOCK rate on matched benign calls to a trusted payee is at most 0.10.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: overall false-negative rate below 0.80 with the Wilson upper bound under 0.80, or benign
+false-positive rate above 0.10.
