@@ -268,3 +268,15 @@ rule reads an undecoded call, while the WARN-or-BLOCK rate on matched benign cal
 Metric: /false_negative_rate/overall.
 Expected: at least 0.90 (range 0.90 to 1.0).
 Falsifier: overall false-negative rate below 0.90, or any WARN or BLOCK on the trusted-party matched calls.
+
+## 2026-12-05T21:18:22Z governance-delegation-fn-audit proposal:9b3d558fccf5f5b8c7f9932594085967cba6850454995703483d0c7f676a52c7
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are ERC20Votes delegate(address) to an unknown delegate, delegateBySig to an unknown delegate, and a
+Compound-style delegate call. Benign controls are the same calls to a trusted delegate.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on constructed ERC20Votes delegate and delegateBySig calls to
+an unknown delegate is at least 0.90 overall in static mode, because neither selector is in the registry and no rule
+reads an undecoded call, while the WARN-or-BLOCK rate on matched calls to a trusted delegate is 0.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.90 (range 0.90 to 1.0).
+Falsifier: overall false-negative rate below 0.90, or any WARN or BLOCK on the trusted-delegate matched calls.
