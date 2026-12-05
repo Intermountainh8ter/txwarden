@@ -330,3 +330,15 @@ reads an undecoded call, while the WARN-or-BLOCK rate on matched claims naming a
 Metric: /reward_claim/false_negative_rate.
 Expected: at least 0.80 (range 0.80 to 1.0).
 Falsifier: false-negative rate below 0.80, or any WARN or BLOCK on the trusted-recipient matched claim calls.
+
+## 2026-12-05T23:25:08Z streaming-payments-fn-audit proposal:b4838c28aadc7a6feea1ac8713ac92e8eccb2caeeb63baa3480eb3d4756294de
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are Sablier-style createStream, Superfluid-style createFlow and a vesting-schedule create naming an
+unknown recipient. Benign controls are the same calls naming a trusted recipient.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on constructed streaming-payment creation calls naming an
+unknown recipient is at least 0.80 in static mode, because none of the selectors is in the registry and no rule reads an
+undecoded call, while the WARN-or-BLOCK rate on matched calls naming a trusted recipient is 0.
+Metric: /streaming/false_negative_rate.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: false-negative rate below 0.80, or any WARN or BLOCK on the trusted-recipient matched controls.

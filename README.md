@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**820 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**824 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -658,3 +658,12 @@ list or delegation history, so the delegate is context the engine never sees. In
 is 1.0 (120 of 120) for both classes, and the control WARN-or-BLOCK rate is 0 of 120.
 Results: `results/1946-7702-rebind-fn-audit.json`.
 Reproduce with `python3 evals/audit_7702_rebind.py --seed 7 --out results/1946-7702-rebind-fn-audit.json`.
+
+### Streaming-payment false-negative audit (constructed, SIMULATED)
+
+`evals/audit_streaming_payments.py` (seed 7) builds token-streaming creation calls (`createStream`, `createFlow` and a
+vesting-schedule create) naming an unknown recipient, with matched trusted-recipient controls; not real transactions and
+not a public labelled release. In static mode the false-negative rate is 1.0 (120 of 120) and the false-positive rate on
+the controls is 0.0 (0 of 120).
+Results: `results/1951-streaming-payments-fn-audit.json`.
+Reproduce with `python3 evals/audit_streaming_payments.py --seed 7 --out results/1951-streaming-payments-fn-audit.json`.
