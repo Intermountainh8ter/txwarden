@@ -235,7 +235,7 @@ by `scripts/update_readme.py` from real runs, and CI fails if they drift.
 ### Tests
 
 <!-- BEGIN test-count -->
-**768 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
+**772 tests** run by default, plus 6 opt-in live-RPC tests that are skipped unless `TXWARDEN_LIVE_RPC` is set.
 <!-- END test-count -->
 
 <!-- BEGIN coverage -->
@@ -597,3 +597,13 @@ release. In results/1851-vault-redirect-fn-audit.json the false-negative rate (A
 unknown receiver) is 1.0 (80 of 80, Wilson 95% interval 0.9542 to 1.0) and the WARN-or-BLOCK rate on
 matched calls with a trusted receiver is 0.0 (0 of 80). Reproduce with
 `python3 evals/audit_vault_redirect.py --seed 7 --out results/1851-vault-redirect-fn-audit.json`.
+
+### Undecodable wrapper false-negative audit (constructed, SIMULATED)
+
+`evals/audit_undecodable_wrappers.py` runs the engine in static mode on seeded, locally constructed Safe
+execTransaction and ERC-7821 execute calls whose inner payload is an unlimited approval to an unknown
+spender; not real transactions and not a public labelled release. In
+results/1894-undecodable-wrapper-fn-audit.json the false-negative rate (ALLOW on the wrapped approval) is
+1.0 (80 of 80, Wilson 95% interval 0.9542 to 1.0) and the WARN-or-BLOCK rate on matched wrapper calls to a
+trusted spender is 0.0 (0 of 80). Reproduce with
+`python3 evals/audit_undecodable_wrappers.py --seed 7 --out results/1894-undecodable-wrapper-fn-audit.json`.

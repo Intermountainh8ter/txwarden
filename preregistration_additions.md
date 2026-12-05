@@ -163,3 +163,16 @@ Metric: /false_negative_rate/overall.
 Expected: at least 0.80 (range 0.80 to 1.0).
 Falsifier: overall false-negative rate below 0.80 with the Wilson 95% upper bound under 0.80, or benign
 false-positive rate above 0.10.
+
+## 2026-12-05T15:43:29Z undecodable-wrapper-fn-audit proposal:7ac8e0608cc5562be49797511eac617b59f04762f90ffedc18ee8a4f01152252
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are Safe execTransaction and ERC-7821 execute calls whose inner payload is an unlimited ERC-20
+approve to an unknown spender. Benign controls are the same wrappers carrying a call to a trusted target.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on malicious wrapper calls is at least 0.80 overall in
+static mode, because neither wrapper selector is in the registry and no rule reads an undecoded call, while the
+WARN-or-BLOCK rate on matched benign wrapper calls is at most 0.10.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.80 (range 0.80 to 1.0).
+Falsifier: overall false-negative rate below 0.80 with the Wilson 95% upper bound under 0.80, or benign
+false-positive rate above 0.10.
