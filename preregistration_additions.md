@@ -256,3 +256,15 @@ undecoded call, while the WARN-or-BLOCK rate on matched benign calls to a truste
 Metric: /false_negative_rate/overall.
 Expected: at least 0.90 (range 0.90 to 1.0).
 Falsifier: overall false-negative rate below 0.90, or any WARN or BLOCK on the trusted-party matched calls.
+
+## 2026-12-05T21:08:42Z ens-ownership-fn-audit proposal:8f3fcf7011642ba2167d9fa54a608c68da7f050769fc07e070db5e4e56c3d642
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds are ENS registry setOwner, setResolver to an unknown resolver, and base registrar reclaim to an
+unknown owner. Benign controls are the same calls to a trusted party.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on malicious ENS setOwner, setResolver and reclaim calls to
+an unknown party is at least 0.90 overall in static mode, because none of the selectors is in the registry and no
+rule reads an undecoded call, while the WARN-or-BLOCK rate on matched benign calls to a trusted party is 0.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.90 (range 0.90 to 1.0).
+Falsifier: overall false-negative rate below 0.90, or any WARN or BLOCK on the trusted-party matched calls.
