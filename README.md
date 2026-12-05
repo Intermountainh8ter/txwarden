@@ -340,6 +340,16 @@ not a public labelled release. In results/1829-admin-takeover-fn-audit.json the 
 WARN-or-BLOCK rate on benign controls is 0.0 (0 of 120). Reproduce with
 `python3 evals/audit_admin_takeover.py --seed 7 --out results/1829-admin-takeover-fn-audit.json`.
 
+### NFT transfer false-negative audit (constructed, SIMULATED)
+
+`evals/audit_nft_transfers.py` runs the engine in static mode on seeded, locally constructed ERC-721
+and ERC-1155 transfers (transferFrom, safeTransferFrom, safeBatchTransferFrom) to an unknown recipient;
+not real transactions and not a public labelled release. In results/1847-nft-transfer-fn-audit.json the
+false-negative rate (ALLOW on a transfer to an unknown recipient) is 1.0 (120 of 120, Wilson 95% interval
+0.969 to 1.0) and the WARN-or-BLOCK rate on matched transfers to a trusted recipient is 0.0 (0 of 120).
+Reproduce with
+`python3 evals/audit_nft_transfers.py --seed 7 --out results/1847-nft-transfer-fn-audit.json`.
+
 ### EIP-7702 and Permit2 false-negative audit (constructed, SIMULATED)
 
 `evals/audit_7702_permit2.py` runs the engine on a seeded, locally constructed set; these are not

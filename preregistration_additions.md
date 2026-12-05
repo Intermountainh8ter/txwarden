@@ -137,3 +137,16 @@ Metric: /false_negative_rate/overall.
 Expected: at least 0.50 (range 0.50 to 1.0).
 Falsifier: overall false-negative rate below 0.50 with the Wilson 95% upper bound under 0.50, or benign
 false-positive rate above 0.10.
+
+## 2026-12-05T10:57:37Z nft-transfer-fn-audit proposal:2b2d68f7e38088371bdbd88dbb491802a3a2481dc974c52ef08060559ba93851
+
+Set: seeded SIMULATED constructed cases (seed 7, n=40 per kind; no external data; not a public labelled release).
+Malicious kinds send a user's NFTs to an unknown recipient: ERC-721 transferFrom, ERC-721 safeTransferFrom,
+ERC-1155 safeBatchTransferFrom. Benign controls are the same calls to a trusted recipient.
+Hypothesis: the engine's ALLOW rate (false-negative rate) on malicious NFT transfers is at least 0.50 overall in
+static mode, because the transfer rules key on fungible amounts and fresh-address state, while the WARN-or-BLOCK
+rate on matched benign transfers is at most 0.10.
+Metric: /false_negative_rate/overall.
+Expected: at least 0.50 (range 0.50 to 1.0).
+Falsifier: overall false-negative rate below 0.50 with the Wilson 95% upper bound under 0.50, or benign
+false-positive rate above 0.10.
